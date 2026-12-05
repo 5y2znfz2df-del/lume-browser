@@ -38,7 +38,9 @@ enable_widevine = false
 # Plugin infrastructure must stay on: the built-in PDF viewer asserts on it
 # (//pdf:accessibility -> "The PDF viewer relies on plugin infrastructure").
 enable_plugins = true
-enable_swiftshader = false
+# Software GL fallback: keeps WebGL/video pages alive on machines whose GPU is
+# blocklisted or temporarily unavailable, instead of crashing the GPU process.
+enable_swiftshader = true
 enable_vulkan = false
 enable_updater = false
 use_official_google_api_keys = false
@@ -46,9 +48,11 @@ google_api_key = ""
 google_default_client_id = ""
 google_default_client_secret = ""
 
-# Media codecs: keep open formats (VP8/VP9/Opus/WebM), avoid proprietary codecs.
-proprietary_codecs = false
-ffmpeg_branding = "Chromium"
+# Media codecs: H.264 / AAC / MP3 are required by most Chinese video sites
+# (bilibili, douyin, iqiyi, youku). Without them the HTML5 player reports
+# "your browser does not support HTML5 playback".
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
 
 # Printing / PDF are kept: a browser without PDF or printing is not usable for
 # most people. If you really want a smaller binary, set enable_pdf = false.

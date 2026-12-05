@@ -166,8 +166,11 @@ AI 面板入口：侧边栏菜单里的 **Lume AI**，或快捷键 `Alt+Shift+P`
 - `symbol_level = 0`：不产生产物符号，安装包更小，编译更快。
 - `is_component_build = false`：单文件发布，避免几十个 DLL。
 - `enable_extensions = true`：扩展系统默认开启，MV3 是 Chromium 默认扩展平台。
-- 关闭 Widevine、WebRTC、Cast/Media Router、打印预览、Cloud Print、NaCl、Vulkan、SwiftShader 等。
-- 保留 PDF、FFmpeg（Chromium 品牌，非专有编解码）、常见网页媒体，避免“能装不能用”。
+- 关闭 Widevine、WebRTC、Cast/Media Router、打印预览、Cloud Print、NaCl、Vulkan 等。
+- `proprietary_codecs = true` + `ffmpeg_branding = "Chrome"`：启用 H.264 / AAC / MP3。
+  不启用时 B 站、抖音、爱奇艺等站的 HTML5 播放器会直接提示“不支持”。
+- `enable_swiftshader = true`：GPU 被拉黑或驱动异常时用软件渲染兜底，避免视频/WebGL 页崩溃。
+- 保留 PDF、FFmpeg、常见网页媒体，避免“能装不能用”。
 
 > 不同 Chromium 版本会删除/重命名个别 GN 变量。`03-build.ps1` 会在 `gn gen` 失败时
 > 给出明确错误；此时把 `config\args.gn` 中对应的那一行注释掉即可。不要为了通过编译去开启不需要的组件。
