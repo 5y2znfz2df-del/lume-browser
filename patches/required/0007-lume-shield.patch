@@ -1,0 +1,294 @@
+diff --git a/chrome/renderer/BUILD.gn b/chrome/renderer/BUILD.gn
+index 82b19e97e4..eaffc53d68 100644
+--- a/chrome/renderer/BUILD.gn
++++ b/chrome/renderer/BUILD.gn
+@@ -84,6 +84,9 @@ static_library("renderer") {
+     "instant_restricted_id_cache.h",
+     "loadtimes_bindings.cc",
+     "loadtimes_bindings.h",
++    "lume/lume_shield_rules.h",
++    "lume/lume_shield_throttle.cc",
++    "lume/lume_shield_throttle.h",
+     "media/flash_embed_rewrite.cc",
+     "media/flash_embed_rewrite.h",
+     "media/media_feeds.cc",
+diff --git a/chrome/renderer/url_loader_throttle_provider_impl.cc b/chrome/renderer/url_loader_throttle_provider_impl.cc
+index e77df64935..e7ecd0f5d9 100644
+--- a/chrome/renderer/url_loader_throttle_provider_impl.cc
++++ b/chrome/renderer/url_loader_throttle_provider_impl.cc
+@@ -19,6 +19,7 @@
+ #include "chrome/renderer/chrome_content_renderer_client.h"
+ #include "chrome/renderer/chrome_render_frame_observer.h"
+ #include "chrome/renderer/chrome_render_thread_observer.h"
++#include "chrome/renderer/lume/lume_shield_throttle.h"
+ #include "components/no_state_prefetch/renderer/no_state_prefetch_helper.h"
+ #include "components/safe_browsing/core/common/features.h"
+ #include "components/signin/public/base/signin_buildflags.h"
+@@ -298,6 +299,12 @@ URLLoaderThrottleProviderImpl::CreateThrottles(
+     }
+   }
+ 
++  // Lume: built-in ad/tracker blocking. Disable with
++  // --disable-features=LumeShield when a site misbehaves.
++  if (lume::kLumeShield.Get()) {
++    throttles.push_back(std::make_unique<lume::LumeShieldThrottle>());
++  }
++
+   return throttles;
+ }
+ 
+diff --git a/chrome/renderer/lume/lume_shield_rules.h b/chrome/renderer/lume/lume_shield_rules.h
+new file mode 100644
+--- /dev/null
++++ b/chrome/renderer/lume/lume_shield_rules.h
+@@ -0,0 +1,144 @@
++// Lume: built-in ad/tracker host list for LumeShield.
++//
++// Deliberately a small, curated list instead of a full filter syntax engine:
++// keeping it in-process avoids shipping a ruleset download service, needs no
++// network access to Google's ruleset backend, and stays reviewable. Entries are
++// matched against the request host name: "example.com" also matches
++// "sub.example.com".
++
++#ifndef CHROME_RENDERER_LUME_LUME_SHIELD_RULES_H_
++#define CHROME_RENDERER_LUME_LUME_SHIELD_RULES_H_
++
++#include <string_view>
++
++namespace lume {
++
++// Ad networks, ad exchanges, trackers and analytics endpoints. Keep sorted so
++// the list stays easy to scan when adding entries.
++inline constexpr std::string_view kLumeShieldBlockedHosts[] = {
++    // Google advertising / analytics
++    "2mdn.net",
++    "admob.com",
++    "adservice.google.com",
++    "adtrafficquality.google",
++    "doubleclick.net",
++    "fundingchoicesmessages.google.com",
++    "google-analytics.com",
++    "googleadservices.com",
++    "googleads.g.doubleclick.net",
++    "googlesyndication.com",
++    "googletagmanager.com",
++    "googletagservices.com",
++    "pagead2.googlesyndication.com",
++    "partner.googleadservices.com",
++    "pubads.g.doubleclick.net",
++    "ssl.google-analytics.com",
++    "tpc.googlesyndication.com",
++    "www.googletagmanager.com",
++
++    // Major ad exchanges / SSPs
++    "33across.com",
++    "360yield.com",
++    "adform.net",
++    "adhigh.net",
++    "adnxs.com",
++    "adsrvr.org",
++    "advertising.com",
++    "adtech.de",
++    "amazon-adsystem.com",
++    "appnexus.com",
++    "casalemedia.com",
++    "criteo.com",
++    "criteo.net",
++    "contextweb.com",
++    "dmxleo.com",
++    "dotomi.com",
++    "emxdgt.com",
++    "exponential.com",
++    "eyeota.net",
++    "gumgum.com",
++    "indexexchange.com",
++    "inmobi.com",
++    "lijit.com",
++    "loopme.me",
++    "media.net",
++    "mgid.com",
++    "moatads.com",
++    "mookie1.com",
++    "openx.net",
++    "outbrain.com",
++    "pubmatic.com",
++    "quantserve.com",
++    "revcontent.com",
++    "rubiconproject.com",
++    "sharethrough.com",
++    "smartadserver.com",
++    "sonobi.com",
++    "sovrn.com",
++    "spotxchange.com",
++    "taboola.com",
++    "teads.tv",
++    "tremorhub.com",
++    "triplelift.com",
++    "turn.com",
++    "undertone.com",
++    "yieldmo.com",
++    "zedo.com",
++    "zergnet.com",
++
++    // Mobile / in-app ad SDKs that also leak into mobile web
++    "adcolony.com",
++    "applovin.com",
++    "chartboost.com",
++    "unityads.unity3d.com",
++    "vungle.com",
++
++    // Measurement / attribution / session replay
++    "adobedtm.com",
++    "amplitude.com",
++    "bugsnag.com",
++    "chartbeat.com",
++    "clarity.ms",
++    "demdex.net",
++    "everesttech.net",
++    "fullstory.com",
++    "hotjar.com",
++    "krxd.net",
++    "loggly.com",
++    "mixpanel.com",
++    "newrelic.com",
++    "omtrdc.net",
++    "optimizely.com",
++    "parsely.com",
++    "scorecardresearch.com",
++    "sentry.io",
++    "statcounter.com",
++    "tealiumiq.com",
++    "umeng.com",
++    "vwo.com",
++
++    // Chinese ad / tracking networks
++    "alimama.com",
++    "atanx.alicdn.com",
++    "cnzz.com",
++    "cpro.baidu.com",
++    "eclick.baidu.com",
++    "hm.baidu.com",
++    "pos.baidu.com",
++    "tanx.com",
++    "talkingdata.com",
++    "growingio.com",
++    "umtrack.com",
++    "irs01.com",
++    "miaozhen.com",
++    "admaster.com.cn",
++    "gridsumdissector.com",
++};
++
++// Returns true when `host` (already lower-cased, no port) is listed above or is
++// a subdomain of a listed host.
++bool IsHostBlockedForLumeShield(std::string_view host);
++
++}  // namespace lume
++
++#endif  // CHROME_RENDERER_LUME_LUME_SHIELD_RULES_H_
+diff --git a/chrome/renderer/lume/lume_shield_throttle.cc b/chrome/renderer/lume/lume_shield_throttle.cc
+new file mode 100644
+--- /dev/null
++++ b/chrome/renderer/lume/lume_shield_throttle.cc
+@@ -0,0 +1,62 @@
++// Lume: built-in request filter (ad / tracker blocking).
++
++#include "chrome/renderer/lume/lume_shield_throttle.h"
++
++#include <string>
++#include <string_view>
++
++#include "base/strings/string_util.h"
++#include "chrome/renderer/lume/lume_shield_rules.h"
++#include "net/base/net_error_list.h"
++#include "services/network/public/cpp/resource_request.h"
++#include "url/gurl.h"
++
++namespace lume {
++
++BASE_FEATURE(kLumeShield, base::FEATURE_ENABLED_BY_DEFAULT);
++
++bool IsHostBlockedForLumeShield(std::string_view host) {
++  for (std::string_view blocked : kLumeShieldBlockedHosts) {
++    if (host == blocked) {
++      return true;
++    }
++    // Match subdomains too: "ads.example.com" matches the "example.com" entry.
++    if (host.size() > blocked.size() + 1 &&
++        host[host.size() - blocked.size() - 1] == '.' &&
++        host.substr(host.size() - blocked.size()) == blocked) {
++      return true;
++    }
++  }
++  return false;
++}
++
++namespace {
++
++bool ShouldBlockUrl(const GURL& url) {
++  if (!url.is_valid() || !url.SchemeIsHTTPOrHTTPS()) {
++    return false;
++  }
++  const std::string host = base::ToLowerASCII(url.host());
++  if (host.empty()) {
++    return false;
++  }
++  return IsHostBlockedForLumeShield(host);
++}
++
++}  // namespace
++
++LumeShieldThrottle::LumeShieldThrottle() = default;
++
++LumeShieldThrottle::~LumeShieldThrottle() = default;
++
++void LumeShieldThrottle::WillStartRequest(network::ResourceRequest* request,
++                                          bool* defer) {
++  if (!request) {
++    return;
++  }
++  if (ShouldBlockUrl(request->url)) {
++    delegate_->CancelWithError(net::ERR_BLOCKED_BY_CLIENT, "LumeShield");
++  }
++}
++
++}  // namespace lume
+diff --git a/chrome/renderer/lume/lume_shield_throttle.h b/chrome/renderer/lume/lume_shield_throttle.h
+new file mode 100644
+--- /dev/null
++++ b/chrome/renderer/lume/lume_shield_throttle.h
+@@ -0,0 +1,34 @@
++// Lume: built-in request filter (ad / tracker blocking).
++//
++// Runs in the renderer's URLLoaderThrottleProvider, so it sees every subresource
++// request the page makes. Cancelling requests here is the same mechanism Chrome's
++// own safe-browsing and extension webRequest blockers use - no page injection, no
++// extension required.
++
++#ifndef CHROME_RENDERER_LUME_LUME_SHIELD_THROTTLE_H_
++#define CHROME_RENDERER_LUME_LUME_SHIELD_THROTTLE_H_
++
++#include "base/feature_list.h"
++#include "third_party/blink/public/common/loader/url_loader_throttle.h"
++
++namespace lume {
++
++// Enabled by default. Pass --disable-features=LumeShield to turn the filter off
++// without rebuilding when a site misbehaves.
++BASE_DECLARE_FEATURE(kLumeShield);
++
++class LumeShieldThrottle : public blink::URLLoaderThrottle {
++ public:
++  LumeShieldThrottle();
++  LumeShieldThrottle(const LumeShieldThrottle&) = delete;
++  LumeShieldThrottle& operator=(const LumeShieldThrottle&) = delete;
++  ~LumeShieldThrottle() override;
++
++  // blink::URLLoaderThrottle:
++  void WillStartRequest(network::ResourceRequest* request,
++                        bool* defer) override;
++};
++
++}  // namespace lume
++
++#endif  // CHROME_RENDERER_LUME_LUME_SHIELD_THROTTLE_H_

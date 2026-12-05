@@ -27,3 +27,7 @@ required/0005-edge-store-install.patch
 # group editor bubble, vertical tab strip enabled by default, compact toolbar
 # metrics and overlay scrollbars on desktop. Pure Views/browser-UI changes.
 required/0006-lume-tabs-ui.patch
+
+# 0007 LumeShield: built-in ad/tracker request filtering in the renderer
+# (URLLoaderThrottle + curated host list, feature flag kLumeShield).
+required/0007-lume-shield.patch

@@ -237,6 +237,8 @@ AI 面板入口：侧边栏菜单里的 **Lume AI**，或快捷键 `Alt+Shift+P`
 | 覆盖式滚动条 | `ui/native_theme/features/native_theme_features.cc` | 桌面端默认启用 overlay scrollbar，`device` 模式仍跟随系统设置 |
 | 深色模式 | 上游默认行为 | 跟随 Windows 系统深浅色，无需额外补丁 |
 | 启动诊断 | 原生 `chrome://version` / `chrome://system` | 未新增诊断页 |
+| LumeShield 拦截器 | `chrome/renderer/lume/lume_shield_throttle.cc` | 渲染器 `URLLoaderThrottle` 按域名拦截广告/追踪请求，`ERR_BLOCKED_BY_CLIENT`；默认开启，`--disable-features=LumeShield` 可关闭 |
+| 整页翻译 | `resources/ai_panel`（内置侧边栏） | 自动识别非中文页面并标记「翻译本页」，用用户自己的 API Key 走所选模型；选中文字时只翻译选中片段 |
 
 ---
 

@@ -26,6 +26,7 @@ const els = {
   pageTitle: $('pageTitle'),
   pageUrl: $('pageUrl'),
   btnSummarize: $('btnSummarize'),
+  btnTranslate: $('btnTranslate'),
   messages: $('messages'),
   emptyState: $('emptyState'),
   prompt: $('prompt'),
@@ -668,10 +669,42 @@ async function refreshTab() {
   els.pageTitle.textContent = usable ? state.tab.title || '未命名页面' : '此页面不可读取';
   els.pageUrl.textContent = usable ? prettyUrl(state.tab.url) : '打开普通网页后再试';
   els.btnSummarize.disabled = !usable;
+  els.btnTranslate.disabled = !usable;
 
   if (!usable || state.pageForTabId !== state.tab.id) {
     state.pageText = '';
     state.pageForTabId = usable ? state.tab.id : 0;
+  }
+
+  void detectForeignPage(usable);
+}
+
+// 自动识别非中文页面，把「翻译本页」按钮标记出来，点击即可整页翻译。
+async function detectForeignPage(usable) {
+  els.btnTranslate.textContent = '翻译本页';
+  if (!usable) return;
+
+  const tabId = state.tab.id;
+  try {
+    const [{ result } = {}] = await chrome.scripting.executeScript({
+      target: { tabId },
+      func: () => ({
+        lang: (document.documentElement.lang || '').toLowerCase(),
+        sample: String(document.body?.innerText || '').slice(0, 500)
+      })
+    });
+    // 用户已切到别的标签，丢弃过期结果
+    if (!state.tab || state.tab.id !== tabId) return;
+
+    const lang = String(result?.lang || '');
+    const sample = String(result?.sample || '');
+    const cjk = (sample.match(/[\u4e00-\u9fff]/g) || []).length;
+    const foreign = lang
+      ? !lang.startsWith('zh')
+      : sample.length > 40 && cjk / sample.length < 0.05;
+    els.btnTranslate.textContent = foreign ? '翻译本页 · 非中文' : '翻译本页';
+  } catch {
+    // chrome:// 等受限页面读不到内容，保持默认文案
   }
 }
 
@@ -844,7 +877,47 @@ function toggleBusy(busy) {
   els.btnStop.hidden = !busy;
   els.modelSelect.disabled = busy || !state.credentials.length;
   els.btnSummarize.disabled = busy || !isUsableTab(state.tab);
+  els.btnTranslate.disabled = busy || !isUsableTab(state.tab);
   els.prompt.disabled = false;
+}
+
+async function handleTranslate() {
+  if (state.busy) return;
+
+  // Selected text wins: translate just the fragment the user highlighted.
+  const selection = await getSelectionText();
+  if (selection) {
+    await ask({
+      displayUser: `翻译选中内容：\n“${clip(selection, 160)}”`,
+      apiUser: [
+        '把下面这段内容翻译成简体中文。保留原有语气、术语和人名，不要添加解释。',
+        '',
+        '"""',
+        clip(selection, 8000),
+        '"""'
+      ].join('\n')
+    });
+    return;
+  }
+
+  try {
+    const page = await ensurePageText();
+    await ask({
+      displayUser: '翻译本页',
+      apiUser: [
+        '把下面这个网页的正文翻译成简体中文。',
+        `标题：${state.tab?.title || '未命名'}`,
+        `地址：${state.tab?.url || ''}`,
+        '要求：按原文段落顺序输出译文，保留标题层级、列表和代码块；专有名词首次出现时保留原文。',
+        '正文：',
+        '"""',
+        clip(page, 16000),
+        '"""'
+      ].join('\n')
+    });
+  } catch (error) {
+    toast(pageErrorText(error), true);
+  }
 }
 
 async function handleSummary() {
@@ -950,6 +1023,7 @@ function bindEvents() {
   els.btnSettings.addEventListener('click', openSettings);
   els.btnCloseSettings.addEventListener('click', closeSettings);
   els.btnSummarize.addEventListener('click', handleSummary);
+  els.btnTranslate.addEventListener('click', handleTranslate);
   els.btnSelection.addEventListener('click', () => handleSelection());
   els.btnSend.addEventListener('click', handleSend);
   els.btnStop.addEventListener('click', () => state.controller?.abort());
