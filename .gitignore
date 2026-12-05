@@ -1,0 +1,25 @@
+# Chromium checkout and build outputs (never commit upstream source)
+/depot_tools/
+/src/
+/out/
+/dist/
+/cache/
+/home/
+/toolchain/
+/backups/
+/_bad_scm/
+/resources/icons_backup/
+.gclient
+.gclient_prev
+.gcs_entries
+.gconfig
+.gconfig_prev
+.gitconfig
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+*.log
+.DS_Store
+Thumbs.db

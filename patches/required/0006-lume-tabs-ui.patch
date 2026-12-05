@@ -1,0 +1,662 @@
+diff --git a/chrome/app/generated_resources.grd b/chrome/app/generated_resources.grd
+index daf330b0db..bd5d843b33 100644
+--- a/chrome/app/generated_resources.grd
++++ b/chrome/app/generated_resources.grd
+@@ -11426,12 +11426,21 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
+         <message name="IDS_TAB_CXMENU_CLOSEOTHERTABS" desc="The label of the 'Close Other Tabs' Tab context menu item.">
+           Close other tabs
+         </message>
++        <message name="IDS_TAB_CXMENU_FREEZE_TAB" desc="The label of the Tab context menu item that freezes (suspends) a background tab to save memory. Unfreezing restores it instantly without reloading.">
++          Freeze tab
++        </message>
++        <message name="IDS_TAB_CXMENU_UNFREEZE_TAB" desc="The label of the Tab context menu item that unfreezes a previously frozen background tab.">
++          Unfreeze tab
++        </message>
+         <message name="IDS_TAB_CXMENU_CLOSETABSTORIGHT" desc="The label of the 'Close Tabs to the Right' Tab context menu item. Translate this verbatim, do not localize for RTL languages (we have separate strings for RTL).">
+           Close tabs to the right
+         </message>
+         <message name="IDS_TAB_CXMENU_CLOSETABSTOLEFT" desc="The label of the 'Close Tabs to the Left' Tab context menu item. Translate this verbatim, do not localize for RTL languages (we have separate strings for RTL).">
+           Close tabs to the left
+         </message>
++        <message name="IDS_TAB_CXMENU_CLOSETABSABOVE" desc="The label of the 'Close Tabs Above' Tab context menu item, shown when tabs are stacked vertically.">
++          Close tabs above
++        </message>
+         <message name="IDS_TAB_CXMENU_CLOSETABSBELOW" desc="The label of the 'Close Tabs Below' Tab context menu item.">
+           Close tabs below
+         </message>
+@@ -11548,12 +11557,21 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
+         <message name="IDS_TAB_CXMENU_CLOSEOTHERTABS" desc="In Title Case: The label of the 'Close Other Tabs' Tab context menu item.">
+           Close Other Tabs
+         </message>
++        <message name="IDS_TAB_CXMENU_FREEZE_TAB" desc="In Title Case: The label of the Tab context menu item that freezes (suspends) a background tab to save memory.">
++          Freeze Tab
++        </message>
++        <message name="IDS_TAB_CXMENU_UNFREEZE_TAB" desc="In Title Case: The label of the Tab context menu item that unfreezes a previously frozen background tab.">
++          Unfreeze Tab
++        </message>
+         <message name="IDS_TAB_CXMENU_CLOSETABSTORIGHT" desc="In Title Case: The label of the 'Close Tabs to the Right' Tab context menu item. Translate this verbatim, do not localize for RTL languages (we have separate strings for RTL).">
+           Close Tabs to the Right
+         </message>
+         <message name="IDS_TAB_CXMENU_CLOSETABSTOLEFT" desc="In Title Case: The label of the 'Close Tabs to the Left' Tab context menu item. Translate this verbatim, do not localize for RTL languages (we have separate strings for RTL).">
+           Close Tabs to the Left
+         </message>
++        <message name="IDS_TAB_CXMENU_CLOSETABSABOVE" desc="In Title Case: The label of the 'Close Tabs Above' Tab context menu item, shown when tabs are stacked vertically.">
++          Close Tabs Above
++        </message>
+         <message name="IDS_TAB_CXMENU_CLOSETABSBELOW" desc="In Title Case: The label of the 'Close Tabs Below' Tab context menu item.">
+           Close Tabs Below
+         </message>
+@@ -18001,6 +18019,26 @@ Please help our engineers fix this problem. Tell us what happened right before y
+           Copy links
+         </message>
+       </if>
++      <if expr="use_titlecase">
++        <message name="IDS_TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP" desc="In Title Case: The label of the tab group context menu item for putting all background tabs in the group to sleep to save resources.">
++          Freeze Group
++        </message>
++      </if>
++      <if expr="not use_titlecase">
++        <message name="IDS_TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP" desc="The label of the tab group context menu item for putting all background tabs in the group to sleep to save resources.">
++          Freeze group
++        </message>
++      </if>
++      <if expr="use_titlecase">
++        <message name="IDS_TAB_GROUP_HEADER_CXMENU_UNFREEZE_GROUP" desc="In Title Case: The label of the tab group context menu item for waking up all tabs in the group that were previously frozen.">
++          Unfreeze Group
++        </message>
++      </if>
++      <if expr="not use_titlecase">
++        <message name="IDS_TAB_GROUP_HEADER_CXMENU_UNFREEZE_GROUP" desc="The label of the tab group context menu item for waking up all tabs in the group that were previously frozen.">
++          Unfreeze group
++        </message>
++      </if>
+       <message name="IDS_COPIED_TO_CLIPBOARD_TOAST_BODY" desc="Text on a toast notification that is shown when an item has been copied to clipboard.">
+         Copied to clipboard
+       </message>
+diff --git a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources/generated_resources_zh-CN.xtb
+index 81df62d22f..6b87cb76a6 100644
+--- a/chrome/app/resources/generated_resources_zh-CN.xtb
++++ b/chrome/app/resources/generated_resources_zh-CN.xtb
+@@ -7536,4 +7536,14 @@
+ <translation id="998347228911661591">同步标签页分组</translation>
+ <translation id="998747458861718449">检查(&amp;N)</translation>
+ <translation id="998852291477823323">配置的政策不允许执行此操作。</translation>
++<translation id="6542731362827513310">冻结此标签页</translation>
++<translation id="6065825639362144232">取消冻结标签页</translation>
++<translation id="8430952871435760833">冻结此标签页</translation>
++<translation id="4079597200198134583">取消冻结标签页</translation>
++<translation id="2682115098929990759">关闭上方标签页</translation>
++<translation id="5450299006531484229">关闭上方标签页</translation>
++<translation id="241706117511483222">冻结标签组</translation>
++<translation id="4713101577609361151">取消冻结标签组</translation>
++<translation id="4213658680796469264">冻结标签组</translation>
++<translation id="3527321851885867486">取消冻结标签组</translation>
+ </translationbundle>
+\ No newline at end of file
+diff --git a/chrome/browser/ui/layout_constants.cc b/chrome/browser/ui/layout_constants.cc
+index 01c89d9f34..b25ca6eb1b 100644
+--- a/chrome/browser/ui/layout_constants.cc
++++ b/chrome/browser/ui/layout_constants.cc
+@@ -88,7 +88,7 @@ int GetLayoutConstant(LayoutConstant constant) {
+     case LayoutConstant::kLocationBarTrailingDecorationInnerPadding:
+       return touch_ui ? 3 : 8;
+     case LayoutConstant::kLocationBarHeight:
+-      return touch_ui ? 36 : 34;
++      return touch_ui ? 36 : 30;
+     // LINT.IfChange(LocationBarIconSize)
+     case LayoutConstant::kLocationBarIconSize:
+       return touch_ui ? 20 : 16;
+@@ -133,7 +133,7 @@ int GetLayoutConstant(LayoutConstant constant) {
+     case LayoutConstant::kTabstripToolbarOverlap:
+       return 1;
+     case LayoutConstant::kToolbarButtonHeight:
+-      return touch_ui ? 48 : 34;
++      return touch_ui ? 48 : 30;
+     case LayoutConstant::kToolbarButtonIconSize:
+       return touch_ui ? kDefaultTouchableIconSize
+                       : kDefaultIconSizeChromeRefresh;
+diff --git a/chrome/browser/ui/tabs/tab_menu_model.cc b/chrome/browser/ui/tabs/tab_menu_model.cc
+index 7dcdbcfdbf..640b8e7a17 100644
+--- a/chrome/browser/ui/tabs/tab_menu_model.cc
++++ b/chrome/browser/ui/tabs/tab_menu_model.cc
+@@ -533,6 +533,18 @@ void TabMenuModel::Build(tabs::TabHandle context_tab) {
+             ui::kColorMenuIcon, ui::SimpleMenuModel::kDefaultIconSize));
+   }
+ 
++  // Lume: freezing keeps the page alive but stops scripts from running, which
++  // frees CPU and most of the renderer's working set without losing state.
++  // Only offered for background tabs, since Chromium cannot freeze a visible
++  // page.
++  if (tab_strip_->IsContextMenuCommandEnabled(
++          context_tab, TabStripModel::CommandToggleFreezeTab)) {
++    const bool frozen = tab_strip_->IsTabFrozen(context_tab);
++    AddItemWithStringId(
++        TabStripModel::CommandToggleFreezeTab,
++        frozen ? IDS_TAB_CXMENU_UNFREEZE_TAB : IDS_TAB_CXMENU_FREEZE_TAB);
++  }
++
+   // When the menu targets a single split, "Mute sites" opens a submenu that can
+   // also mute the site in just one of the views.
+   const std::optional<split_tabs::SplitTabId> split =
+@@ -703,14 +715,25 @@ void TabMenuModel::Build(tabs::TabHandle context_tab) {
+   AddItemWithStringId(TabStripModel::CommandCloseOtherTabs,
+                       IDS_TAB_CXMENU_CLOSEOTHERTABS);
+ 
++  // Lume: allow closing tabs on either side of the invoked tab. Vertical tabs
++  // are stacked, so the same actions read as "above" and "below".
+   if (showing_vertical_tabs) {
++    AddItemWithStringId(TabStripModel::CommandCloseTabsToLeft,
++                        IDS_TAB_CXMENU_CLOSETABSABOVE);
+     AddItemWithStringId(TabStripModel::CommandCloseTabsToRight,
+                         IDS_TAB_CXMENU_CLOSETABSBELOW);
+   } else {
++    AddItemWithStringId(TabStripModel::CommandCloseTabsToLeft,
++                        base::i18n::IsRTL() ? IDS_TAB_CXMENU_CLOSETABSTORIGHT
++                                            : IDS_TAB_CXMENU_CLOSETABSTOLEFT);
+     AddItemWithStringId(TabStripModel::CommandCloseTabsToRight,
+                         base::i18n::IsRTL() ? IDS_TAB_CXMENU_CLOSETABSTOLEFT
+                                             : IDS_TAB_CXMENU_CLOSETABSTORIGHT);
+   }
++  SetEnabledAt(
++      GetItemCount() - 2,
++      tab_strip_->IsContextMenuCommandEnabled(context_tab,
++                                              TabStripModel::CommandCloseTabsToLeft));
+   SetEnabledAt(GetItemCount() - 1,
+                tab_strip_->IsContextMenuCommandEnabled(
+                    context_tab, TabStripModel::CommandCloseTabsToRight));
+diff --git a/chrome/browser/ui/tabs/tab_strip_model.cc b/chrome/browser/ui/tabs/tab_strip_model.cc
+index 61993d7b51..4d7d2efe46 100644
+--- a/chrome/browser/ui/tabs/tab_strip_model.cc
++++ b/chrome/browser/ui/tabs/tab_strip_model.cc
+@@ -120,6 +120,8 @@
+ #include "content/public/browser/render_widget_host.h"
+ #include "content/public/browser/render_widget_host_view.h"
+ #include "content/public/browser/web_contents.h"
++#include "content/public/browser/web_contents_observer.h"
++#include "content/public/browser/web_contents_user_data.h"
+ #include "content/public/common/url_constants.h"
+ #include "media/base/media_switches.h"
+ #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+@@ -137,6 +139,64 @@ namespace {
+ 
+ TabGroupModelFactory* factory_instance = nullptr;
+ 
++// Tracks tabs that the user explicitly froze from the tab context menu.
++// Chromium thaws a page automatically once it becomes visible again, so the
++// stored flag is treated as stale whenever the tab is in the foreground.
++class LumeTabFreezeHelper
++    : public content::WebContentsUserData<LumeTabFreezeHelper> {
++ public:
++  LumeTabFreezeHelper(const LumeTabFreezeHelper&) = delete;
++  LumeTabFreezeHelper& operator=(const LumeTabFreezeHelper&) = delete;
++  ~LumeTabFreezeHelper() override = default;
++
++  // Returns the helper for `contents`, attaching one if needed.
++  static LumeTabFreezeHelper* GetOrCreate(content::WebContents* contents) {
++    if (!contents) {
++      return nullptr;
++    }
++    return GetOrCreateForWebContents(contents);
++  }
++
++  // Returns the existing helper for `contents`, or null. Never creates one, so
++  // read-only queries don't attach user data to every tab.
++  static LumeTabFreezeHelper* From(content::WebContents* contents) {
++    if (!contents) {
++      return nullptr;
++    }
++    return FromWebContents(contents);
++  }
++
++  bool is_frozen() const { return is_frozen_; }
++  void clear_frozen() { is_frozen_ = false; }
++
++  void SetFrozen(bool frozen) {
++    if (frozen) {
++      // The page lifecycle API rejects freezing a visible page; the menu only
++      // offers Freeze for background tabs, so this is just a safety net.
++      if (GetWebContents().GetVisibility() == content::Visibility::VISIBLE) {
++        return;
++      }
++      GetWebContents().SetPageFrozen(true);
++      is_frozen_ = true;
++      return;
++    }
++    GetWebContents().SetPageFrozen(false);
++    is_frozen_ = false;
++  }
++
++ private:
++  friend class content::WebContentsUserData<LumeTabFreezeHelper>;
++
++  explicit LumeTabFreezeHelper(content::WebContents* contents)
++      : content::WebContentsUserData<LumeTabFreezeHelper>(*contents) {}
++
++  bool is_frozen_ = false;
++
++  WEB_CONTENTS_USER_DATA_KEY_DECL();
++};
++
++WEB_CONTENTS_USER_DATA_KEY_IMPL(LumeTabFreezeHelper);
++
+ // Works similarly to base::AutoReset but checks for access from the wrong
+ // thread as well as ensuring that the previous value of the re-entrancy guard
+ // variable was false.
+@@ -242,6 +302,7 @@ bool ShouldActivateWindowForContextMenuCommand(
+     case TabStripModel::CommandCloseTab:
+     case TabStripModel::CommandCloseOtherTabs:
+     case TabStripModel::CommandCloseTabsToRight:
++    case TabStripModel::CommandCloseTabsToLeft:
+     case TabStripModel::CommandCloseAllTabs:
+       return false;
+     case TabStripModel::CommandNewTabToRight:
+@@ -3234,7 +3295,8 @@ bool TabStripModel::IsContextMenuCommandEnabled(
+       return delegate_->CanReload();
+ 
+     case CommandCloseOtherTabs:
+-    case CommandCloseTabsToRight: {
++    case CommandCloseTabsToRight:
++    case CommandCloseTabsToLeft: {
+       return HasTabsClosedByCommand(context_tab, command_id);
+     }
+     case CommandDuplicate: {
+@@ -3395,6 +3457,14 @@ bool TabStripModel::IsContextMenuCommandEnabled(
+ 
+     case CommandToggleVertical:
+       return true;
++
++    case CommandToggleFreezeTab: {
++      // Chromium cannot freeze a page that is currently visible, so only
++      // background tabs get the action.
++      content::WebContents* contents = context_tab_ptr->GetContents();
++      return contents &&
++             contents->GetVisibility() != content::Visibility::VISIBLE;
++    }
+   }
+   SCOPED_CRASH_KEY_NUMBER("TabStripModel", "command_id", command_id);
+   NOTREACHED() << "Unsupported command: " << command_id;
+@@ -3525,6 +3595,18 @@ void TabStripModel::ExecuteContextMenuCommand(tabs::TabHandle context_tab,
+       break;
+     }
+ 
++    case CommandCloseTabsToLeft: {
++      base::UmaHistogramCounts1000(
++          "Tab.ContextMenu.CloseTabsToLeft.SelectedTabsCount",
++          selection_model_.size());
++      base::RecordAction(UserMetricsAction("TabContextMenu_CloseTabsToLeft"));
++      ExecuteCloseTabsCommand(
++          base::BindRepeating(&TabStripModel::GetTabsClosedByCommand,
++                              base::Unretained(this), context_tab, command_id),
++          /*delete_groups=*/false);
++      break;
++    }
++
+     case CommandSendTabToSelf: {
+       base::UmaHistogramCounts1000(
+           "Tab.ContextMenu.SendTabToSelf.SelectedTabsCount",
+@@ -3919,6 +4001,12 @@ void TabStripModel::ExecuteContextMenuCommand(tabs::TabHandle context_tab,
+       AddToNewGroupFromTab(context_tab);
+       break;
+     }
++    case CommandToggleFreezeTab: {
++      base::RecordAction(UserMetricsAction("TabContextMenu_ToggleFreeze"));
++      SetTabFrozen(context_tab_ptr->GetHandle(),
++                   !IsTabFrozen(context_tab_ptr->GetHandle()));
++      break;
++    }
+   }
+ }
+ 
+@@ -4213,6 +4301,109 @@ bool TabStripModel::WillContextMenuMuteSites(tabs::TabHandle context_tab) {
+   return !AreAllSitesMuted(GetTabsForCommand(context_tab));
+ }
+ 
++bool TabStripModel::IsTabFrozen(tabs::TabHandle tab_handle) const {
++  tabs::TabInterface* tab = tab_handle.Get();
++  if (!tab) {
++    return false;
++  }
++  content::WebContents* contents = tab->GetContents();
++  LumeTabFreezeHelper* helper = LumeTabFreezeHelper::From(contents);
++  if (!helper || !helper->is_frozen()) {
++    return false;
++  }
++  // Chromium thaws a page as soon as it is shown, so a stored "frozen" flag for
++  // a visible tab is stale. Drop it so the menu offers Freeze again.
++  if (contents->GetVisibility() == content::Visibility::VISIBLE) {
++    helper->clear_frozen();
++    return false;
++  }
++  return true;
++}
++
++void TabStripModel::SetTabFrozen(tabs::TabHandle tab_handle, bool frozen) {
++  tabs::TabInterface* tab = tab_handle.Get();
++  if (!tab) {
++    return;
++  }
++  LumeTabFreezeHelper* helper =
++      LumeTabFreezeHelper::GetOrCreate(tab->GetContents());
++  if (helper) {
++    helper->SetFrozen(frozen);
++  }
++}
++
++bool TabStripModel::IsGroupFrozen(tab_groups::TabGroupId group) {
++  const TabGroup* tab_group = group_model()->GetTabGroup(group);
++  if (!tab_group) {
++    return false;
++  }
++  const gfx::Range tabs = tab_group->ListTabs();
++  int considered = 0;
++  for (int i = base::checked_cast<int>(tabs.start());
++       i < base::checked_cast<int>(tabs.end()); ++i) {
++    if (i == active_index()) {
++      continue;
++    }
++    ++considered;
++    tabs::TabInterface* tab = GetTabAtIndex(i);
++    if (!tab || !IsTabFrozen(tab->GetHandle())) {
++      return false;
++    }
++  }
++  // A group whose only tab is active has nothing to sleep; report false so the
++  // bubble keeps offering "Freeze".
++  return considered > 0;
++}
++
++void TabStripModel::LumeRestartSleepTimer() {
++  if (!lume_sleep_timer_) {
++    lume_sleep_timer_ = std::make_unique<base::OneShotTimer>();
++  }
++  // Five minutes is long enough to leave chat/background work alone while the
++  // user reads another tab, but short enough to keep memory in check.
++  lume_sleep_timer_->Start(
++      FROM_HERE, base::Minutes(5),
++      base::BindOnce(&TabStripModel::LumeFreezeBackgroundTabs,
++                     base::Unretained(this)));
++}
++
++void TabStripModel::LumeFreezeBackgroundTabs() {
++  for (int i = 0; i < count(); ++i) {
++    if (i == active_index()) {
++      continue;
++    }
++    tabs::TabInterface* tab = GetTabAtIndex(i);
++    if (!tab) {
++      continue;
++    }
++    content::WebContents* contents = tab->GetContents();
++    if (!contents) {
++      continue;
++    }
++    // Never sleep tabs that are making noise or using the camera/microphone.
++    if (contents->IsCurrentlyAudible() || contents->IsBeingCaptured()) {
++      continue;
++    }
++    SetTabFrozen(tab->GetHandle(), true);
++  }
++}
++
++void TabStripModel::SetGroupFrozen(tab_groups::TabGroupId group, bool frozen) {
++  const TabGroup* tab_group = group_model()->GetTabGroup(group);
++  if (!tab_group) {
++    return;
++  }
++  const gfx::Range tabs = tab_group->ListTabs();
++  for (int i = base::checked_cast<int>(tabs.start());
++       i < base::checked_cast<int>(tabs.end()); ++i) {
++    tabs::TabInterface* tab = GetTabAtIndex(i);
++    if (!tab) {
++      continue;
++    }
++    SetTabFrozen(tab->GetHandle(), frozen);
++  }
++}
++
+ bool TabStripModel::WillContextMenuPin(tabs::TabHandle context_tab) {
+   std::vector<tabs::TabHandle> tabs = GetTabsForCommand(context_tab);
+   if (tabs.empty()) {
+@@ -4553,7 +4744,8 @@ std::vector<tabs::TabHandle> TabStripModel::GetTabsClosedByCommand(
+     return {};
+   }
+ 
+-  CHECK(id == CommandCloseTabsToRight || id == CommandCloseOtherTabs,
++  CHECK(id == CommandCloseTabsToRight || id == CommandCloseTabsToLeft ||
++            id == CommandCloseOtherTabs,
+         base::NotFatalUntil::M162);
+ 
+   std::vector<tabs::TabHandle> tabs_to_close;
+@@ -4569,6 +4761,12 @@ std::vector<tabs::TabHandle> TabStripModel::GetTabsClosedByCommand(
+   for (auto it = start_it; it != end(); ++it) {
+     tabs::TabInterface* tab = *it;
+ 
++    // "Close tabs to the left" walks from the front of the strip and stops at
++    // the invoked tab.
++    if (id == CommandCloseTabsToLeft && tab == invoked_tab) {
++      break;
++    }
++
+     // Skip tabs unless they are part of the focused group.
+     if (focused_group.has_value() && tab->GetGroup() != focused_group) {
+       continue;
+@@ -6498,6 +6696,8 @@ void TabStripModel::OnActiveTabChanged(
+     return;
+   }
+ 
++  LumeRestartSleepTimer();
++
+   const tabs::TabInterface* const old_tab = selection.old_tab;
+   const tabs::TabInterface* const new_tab = selection.new_tab;
+   const tabs::TabInterface* old_opener = nullptr;
+diff --git a/chrome/browser/ui/tabs/tab_strip_model.h b/chrome/browser/ui/tabs/tab_strip_model.h
+index 75fd39e1ed..3533633e2d 100644
+--- a/chrome/browser/ui/tabs/tab_strip_model.h
++++ b/chrome/browser/ui/tabs/tab_strip_model.h
+@@ -27,6 +27,7 @@
+ #include "base/scoped_multi_source_observation.h"
+ #include "base/scoped_observation.h"
+ #include "base/time/time.h"
++#include "base/timer/timer.h"
+ #include "build/build_config.h"
+ #include "chrome/browser/tab_list/constants.h"
+ #include "chrome/browser/tab_list/tab_removed_reason.h"
+@@ -928,6 +929,14 @@ class TabStripModel {
+   // supplied to `ExecuteContextMenuCommand`.
+   bool WillContextMenuPin(tabs::TabHandle context_tab);
+ 
++  // Lume: tab freezing (sleep) support. Frozen background tabs stay in memory
++  // but stop running scripts, so switching back is instant instead of
++  // triggering a reload (and the white flash that comes with it).
++  bool IsTabFrozen(tabs::TabHandle tab) const;
++  void SetTabFrozen(tabs::TabHandle tab, bool frozen);
++  bool IsGroupFrozen(tab_groups::TabGroupId group);
++  void SetGroupFrozen(tab_groups::TabGroupId group, bool frozen);
++
+   // Returns true if 'CommandToggleGrouped' will group. `context_tab` is the tab
+   // supplied to `ExecuteContextMenuCommand`.
+   bool WillContextMenuGroup(tabs::TabHandle context_tab);
+@@ -1598,6 +1607,12 @@ class TabStripModel {
+       TabStripSelectionChange& selection,
+       const tabs::TabStripModelSelectionState& new_selection_state) const;
+ 
++  // Lume: (re)starts the idle timer that puts background tabs to sleep. Called
++  // whenever the active tab changes so tabs the user just left stay awake.
++  void LumeRestartSleepTimer();
++  // Freezes every background tab that is not playing audio or capturing media.
++  void LumeFreezeBackgroundTabs();
++
+   // The WebContents data currently hosted within this TabStripModel. This must
+   // be kept in sync with `selection_model_`.
+   std::unique_ptr<tabs::TabStripCollection> contents_data_;
+@@ -1605,6 +1620,9 @@ class TabStripModel {
+   // The model for tab groups hosted within this TabStripModel.
+   std::unique_ptr<TabGroupModel> group_model_;
+ 
++  // Lume: idle timer backing automatic tab sleep.
++  std::unique_ptr<base::OneShotTimer> lume_sleep_timer_;
++
+   raw_ptr<TabStripModelDelegate> delegate_;
+ 
+   bool tab_strip_ui_was_set_ = false;
+diff --git a/chrome/browser/ui/tabs/tab_strip_prefs.cc b/chrome/browser/ui/tabs/tab_strip_prefs.cc
+index 9a855747c2..a5020e7024 100644
+--- a/chrome/browser/ui/tabs/tab_strip_prefs.cc
++++ b/chrome/browser/ui/tabs/tab_strip_prefs.cc
+@@ -25,7 +25,9 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
+   registry->RegisterBooleanPref(prefs::kOrganizerPanelPinnedToTabstrip, true);
+   registry->RegisterBooleanPref(prefs::kEverythingMenuPinnedToTabstrip, true);
+   registry->RegisterBooleanPref(prefs::kTabScrollButtonsPinnedToTabstrip, true);
+-  registry->RegisterBooleanPref(prefs::kVerticalTabsEnabled, false);
++  // Lume: vertical tabs are the default layout. Users can still switch back to
++  // horizontal tabs from the tab strip menu or chrome://settings.
++  registry->RegisterBooleanPref(prefs::kVerticalTabsEnabled, true);
+   registry->RegisterBooleanPref(prefs::kVerticalTabsExpandOnHoverEnabled, true);
+   registry->RegisterBooleanPref(prefs::kVerticalTabsEnabledFirstTime, false);
+   registry->RegisterBooleanPref(prefs::kVerticalTabsCollapsedState, false);
+diff --git a/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.cc b/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.cc
+index abd81b0eb9..0f6e1fac91 100644
+--- a/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.cc
++++ b/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.cc
+@@ -577,6 +577,7 @@ void TabGroupEditorBubbleView::RebuildMenuContents() {
+     if (base::FeatureList::IsEnabled(features::kTabCopyLinks)) {
+       simple_menu_items_.push_back(AddChildView(BuildCopyLinksButton()));
+     }
++    simple_menu_items_.push_back(AddChildView(BuildFreezeGroupButton()));
+     if (base::FeatureList::IsEnabled(features::kGlicTabGroups)) {
+       AddChildView(BuildSeparator());
+       simple_menu_items_.push_back(AddChildView(BuildAskGeminiButton()));
+@@ -601,6 +602,8 @@ void TabGroupEditorBubbleView::RebuildMenuContents() {
+       simple_menu_items_.push_back(AddChildView(BuildCopyLinksButton()));
+     }
+ 
++    simple_menu_items_.push_back(AddChildView(BuildFreezeGroupButton()));
++
+     if (CanShareGroups()) {
+       if (IsGroupShared()) {
+         manage_shared_group_button_ = AddChildView(BuildManageSharingButton());
+@@ -661,6 +664,23 @@ void TabGroupEditorBubbleView::UpdateMenuContentsVisibility() {
+         button->SetVisible(IsGroupShared());
+         break;
+       }
++      case TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP: {
++        // Freezing only applies to background tabs, so hide the item when the
++        // active tab is the group's only member.
++        TabStripModel* const model = browser_->GetTabStripModel();
++        const TabGroup* const tab_group =
++            model->group_model()->GetTabGroup(group_);
++        bool has_background_tab = false;
++        if (tab_group) {
++          const gfx::Range tabs = tab_group->ListTabs();
++          has_background_tab =
++              tabs.length() > 0 &&
++              !(tabs.length() == 1 &&
++                base::checked_cast<int>(tabs.start()) == model->active_index());
++        }
++        button->SetVisible(has_background_tab);
++        break;
++      }
+     }
+   }
+   if (manage_shared_group_button_) {
+@@ -920,6 +940,42 @@ TabGroupEditorBubbleView::BuildCopyLinksButton() {
+   return menu_item;
+ }
+ 
++std::unique_ptr<views::LabelButton>
++TabGroupEditorBubbleView::BuildFreezeGroupButton() {
++  TabStripModel* const model = browser_->GetTabStripModel();
++  const bool frozen = model->IsGroupFrozen(group_);
++  std::unique_ptr<views::LabelButton> menu_item = CreateMenuItem(
++      TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP,
++      l10n_util::GetStringUTF16(
++          frozen ? IDS_TAB_GROUP_HEADER_CXMENU_UNFREEZE_GROUP
++                 : IDS_TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP),
++      base::BindRepeating(&TabGroupEditorBubbleView::FreezeGroupPressed,
++                          base::Unretained(this)),
++      // chrome/app icons live in the global namespace, unlike the components
++      // ones used above.
++      ui::ImageModel::FromVectorIcon(kTimerIcon, ui::kColorMenuIcon,
++                                     kDefaultIconSize));
++  return menu_item;
++}
++
++void TabGroupEditorBubbleView::FreezeGroupPressed() {
++  base::RecordAction(
++      base::UserMetricsAction("TabGroups_TabGroupBubble_ToggleFreeze"));
++  TabStripModel* const model = browser_->GetTabStripModel();
++  const bool frozen = !model->IsGroupFrozen(group_);
++  model->SetGroupFrozen(group_, frozen);
++  // Update the label in place; rebuilding the menu from a button callback would
++  // destroy the calling button mid-callback.
++  for (views::LabelButton* button : simple_menu_items_) {
++    if (button->GetID() == TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP) {
++      button->SetText(l10n_util::GetStringUTF16(
++          frozen ? IDS_TAB_GROUP_HEADER_CXMENU_UNFREEZE_GROUP
++                 : IDS_TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP));
++      break;
++    }
++  }
++}
++
+ void TabGroupEditorBubbleView::CopyLinksPressed() {
+   base::RecordAction(
+       base::UserMetricsAction("TabGroups_TabGroupBubble_CopyLinks"));
+diff --git a/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.h b/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.h
+index c093419a15..f01316b26f 100644
+--- a/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.h
++++ b/chrome/browser/ui/views/tabs/groups/tab_group_editor_bubble_view.h
+@@ -63,6 +63,7 @@ class TabGroupEditorBubbleView : public views::BubbleDialogDelegateView,
+   static constexpr int TAB_GROUP_HEADER_CXMENU_FOCUS_GROUP = 12;
+   static constexpr int TAB_GROUP_HEADER_CXMENU_ASK_GEMINI = 14;
+   static constexpr int TAB_GROUP_HEADER_CXMENU_COPY_LINKS = 15;
++  static constexpr int TAB_GROUP_HEADER_CXMENU_FREEZE_GROUP = 16;
+ 
+   // The default size of icons displayed in the tab group editor bubble menu.
+   static constexpr int kDefaultIconSize = 16;
+@@ -128,6 +129,7 @@ class TabGroupEditorBubbleView : public views::BubbleDialogDelegateView,
+   std::unique_ptr<views::LabelButton> BuildNewTabInGroupButton();
+   std::unique_ptr<views::LabelButton> BuildAskGeminiButton();
+   std::unique_ptr<views::LabelButton> BuildCopyLinksButton();
++  std::unique_ptr<views::LabelButton> BuildFreezeGroupButton();
+   std::unique_ptr<views::LabelButton> BuildUngroupButton();
+   std::unique_ptr<views::LabelButton> BuildCloseGroupButton();
+   std::unique_ptr<views::LabelButton> BuildDeleteGroupButton();
+@@ -142,6 +144,7 @@ class TabGroupEditorBubbleView : public views::BubbleDialogDelegateView,
+   void NewTabInGroupPressed();
+   void AskGeminiPressed();
+   void CopyLinksPressed();
++  void FreezeGroupPressed();
+   void UngroupPressed();
+   void ShareOrManagePressed();
+   void CloseGroupPressed();
+diff --git a/components/tabs/public/tab_context_menu_command.h b/components/tabs/public/tab_context_menu_command.h
+index 4a998a355e..4ff684ad60 100644
+--- a/components/tabs/public/tab_context_menu_command.h
++++ b/components/tabs/public/tab_context_menu_command.h
+@@ -43,6 +43,8 @@ enum TabContextMenuCommand {
+   CommandAiModeUnshare,
+   CommandToggleFocusGroup,
+   CommandCopyLinks,
++  CommandToggleFreezeTab,
++  CommandCloseTabsToLeft,
+ };
+ // LINT.ThenChange(//tools/metrics/histograms/metadata/tab/histograms.xml:TabContextMenuCommand)
+ 
+diff --git a/ui/native_theme/features/native_theme_features.cc b/ui/native_theme/features/native_theme_features.cc
+index 13c7661b42..3533e200b7 100644
+--- a/ui/native_theme/features/native_theme_features.cc
++++ b/ui/native_theme/features/native_theme_features.cc
+@@ -21,8 +21,11 @@ constexpr base::FeatureParam<ScrollbarMode>::Option kScrollbarModeOptions[] = {
+ constexpr base::FeatureState kOverlayScrollbarFeatureState =
+     base::FEATURE_ENABLED_BY_DEFAULT;
+ #else
++// Lume: match the modern flat look by defaulting to overlay scrollbars on
++// desktop too. With the default "device" mode this still follows the OS
++// setting, so users who prefer always-visible scrollbars keep them.
+ constexpr base::FeatureState kOverlayScrollbarFeatureState =
+-    base::FEATURE_DISABLED_BY_DEFAULT;
++    base::FEATURE_ENABLED_BY_DEFAULT;
+ #endif
+ 
+ // Controls the scrollbar mode in Blink (i.e. web content) on desktop

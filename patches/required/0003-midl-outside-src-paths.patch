@@ -1,0 +1,21 @@
+diff --git a/build/toolchain/win/midl.py b/build/toolchain/win/midl.py
+index 3b0b1a2c11..6f0f0b6c34 100644
+--- a/build/toolchain/win/midl.py
++++ b/build/toolchain/win/midl.py
+@@ -96,6 +96,15 @@ def ZapTimestamp(filename):
+             rb'    Oicf, W1, Zp8, env=\1 (32b run), target_arch=\2 8.xx.xxxx',
+             contents,
+         )
++        # Lume: this tree builds out of <root>\out\Release instead of
++        # <root>\src\out\Release, so MIDL records "../../src/third_party/..."
++        # in its header comments. Upstream's checked-in outputs under
++        # third_party/win_build_output already assume the out dir is inside src
++        # and say "../../third_party/...", which made the reproducibility
++        # comparison below fail on an otherwise identical file. Normalize the
++        # recorded path so the two sides match.
++        contents = re.sub(
++            rb'(/\* Compiler settings for \.\./\.\./)src/', rb'\1', contents
++        )
+         # TODO(thakis): If we need more hacks than these, try to verify checked-in
+         # outputs when we're using the hermetic toolchain.
+         # midl.exe older than 8.1.622 omit '//' after #endif, fix that:

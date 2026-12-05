@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <defs>
+              <linearGradient id="markGradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7C8CF8"/>
+                <stop offset="1" stop-color="#A9B6FF"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#markGradient)"/>
+            <path d="M16 8.2c.7 3.9 2.2 5.4 6.1 6.1-3.9.7-5.4 2.2-6.1 6.1-.7-3.9-2.2-5.4-6.1-6.1 3.9-.7 5.4-2.2 6.1-6.1Z" fill="#fff" fill-opacity=".96"/>
+            <circle cx="22.4" cy="22.6" r="1.6" fill="#fff" fill-opacity=".72"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Lume</strong><em>AI</em></span>
+      </div>
+      <div class="top-actions">
+        <button id="btnNew" class="icon-btn" type="button" title="新对话" aria-label="新对话">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" type="button" title="设置" aria-label="设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>
+          </svg>
+        </button>
+        <button id="btnClose" class="icon-btn close-btn" type="button" title="关闭" aria-label="关闭 AI 面板">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="model-row">
+      <label class="model-label" for="modelSelect">模型</label>
+      <div class="select-wrap">
+        <select id="modelSelect" aria-label="选择模型"></select>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="pageBar" class="page-bar">
+      <div class="page-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="page-text">
+          <p id="pageTitle">未连接页面</p>
+          <span id="pageUrl">打开网页后可总结正文</span>
+        </div>
+      </div>
+      <button id="btnSummarize" class="text-btn" type="button">总结本页</button>
+    </section>
+
+    <main id="messages" class="messages" aria-live="polite">
+      <div id="emptyState" class="empty">
+        <div class="empty-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="42" height="42">
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#markGradient)"/>
+            <path d="M16 9c.6 3.4 1.9 4.7 5.3 5.3-3.4.6-4.7 1.9-5.3 5.3-.6-3.4-1.9-4.7-5.3-5.3 3.4-.6 4.7-1.9 5.3-5.3Z" fill="#fff" fill-opacity=".96"/>
+          </svg>
+        </div>
+        <h2>让这一页短一点</h2>
+        <p>总结网页、解释选中文字，或直接开始对话。</p>
+        <div class="suggestions">
+          <button type="button" data-suggest="summary"><span>总结</span><small>当前网页正文</small></button>
+          <button type="button" data-suggest="selection"><span>解释选中</span><small>先选中一段文字</small></button>
+          <button type="button" data-suggest="code"><span>解释代码</span><small>函数、报错、片段</small></button>
+          <button type="button" data-suggest="chat"><span>随便聊聊</span><small>不读取网页</small></button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <div class="composer-box">
+        <textarea id="prompt" rows="1" placeholder="问点什么，或先选中网页文字…" aria-label="输入问题"></textarea>
+        <div class="composer-actions">
+          <button id="btnSelection" class="chip" type="button" title="解释当前选中的文字">解释选中</button>
+          <span id="hint" class="hint">Enter 发送 · Shift+Enter 换行</span>
+          <button id="btnStop" class="send stop" type="button" title="停止生成" aria-label="停止生成" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+          </button>
+          <button id="btnSend" class="send" type="button" title="发送" aria-label="发送">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="privacy">请求直连你选择的模型服务商；密钥只保存在本机。</p>
+    </footer>
+
+    <section id="settings" class="settings" hidden>
+      <div class="settings-head">
+        <div>
+          <h2>设置</h2>
+          <p>密钥保存在本机 localStorage，不上传。</p>
+        </div>
+        <button id="btnCloseSettings" class="icon-btn" type="button" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <section class="group">
+          <div class="group-title">
+            <h3>已保存的密钥</h3>
+            <span id="credCount" class="count"></span>
+          </div>
+          <div id="credentialList" class="cred-list"></div>
+          <p id="emptyCred" class="empty-cred">还没有密钥。添加一个后即可开始。</p>
+        </section>
+
+        <section class="group">
+          <h3>添加 / 更新</h3>
+          <form id="credForm" class="form">
+            <label>服务商
+              <select id="setProvider"></select>
+            </label>
+            <label>备注
+              <input id="setLabel" maxlength="40" placeholder="例如：个人 DeepSeek">
+            </label>
+            <label>API Key
+              <span class="key-wrap">
+                <input id="setKey" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴你的 Key">
+                <button id="btnToggleKey" class="ghost-btn" type="button">显示</button>
+              </span>
+            </label>
+            <label>Base URL
+              <input id="setBaseUrl" spellcheck="false" autocomplete="off">
+            </label>
+            <label>模型
+              <span class="key-wrap">
+                <span class="model-field">
+                  <input id="setModel" spellcheck="false" autocomplete="off" placeholder="模型名，或火山方舟的 ep-... 推理接入点">
+                  <button id="btnModelMenu" class="model-caret" type="button" title="选择模型" aria-label="选择模型" aria-expanded="false">
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                  </button>
+                </span>
+                <button id="btnFetchModels" class="ghost-btn" type="button" title="向服务商拉取模型列表">从上游获取</button>
+              </span>
+              <div id="modelMenu" class="model-menu" role="listbox" aria-label="模型列表" hidden></div>
+            </label>
+            <label id="sessionRow" hidden>OpenCode 会话 ID
+              <input id="setSession" spellcheck="false" autocomplete="off" placeholder="ses_...，留空会自动生成">
+            </label>
+            <p id="providerHint" class="form-hint"></p>
+            <div class="form-actions">
+              <button type="submit" class="primary">保存密钥</button>
+              <button id="btnResetForm" type="button" class="secondary">清空</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="group">
+          <h3>数据</h3>
+          <div class="data-actions">
+            <button id="btnExport" class="secondary" type="button">导出 JSON</button>
+            <button id="btnImport" class="secondary" type="button">导入 JSON</button>
+            <button id="btnClear" class="danger" type="button">清除全部密钥</button>
+            <input id="fileImport" type="file" accept="application/json,.json" hidden>
+          </div>
+          <p class="form-hint">导出文件包含明文密钥；localStorage 不加密，公共电脑请勿保存。</p>
+        </section>
+
+        <section class="group about-group">
+          <h3>关于</h3>
+          <p class="about">Lume Browser · MIT<br>AI 面板 v0.1.0 · 不内置任何 API Key</p>
+        </section>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/embedded.js"></script>
+</body>
+</html>

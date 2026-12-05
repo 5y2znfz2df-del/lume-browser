@@ -1,0 +1,10 @@
+COMPANY_FULLNAME=Lume Contributors
+COMPANY_SHORTNAME=Lume
+PRODUCT_FULLNAME=Lume
+PRODUCT_SHORTNAME=Lume
+PRODUCT_INSTALLER_FULLNAME=Lume Installer
+PRODUCT_INSTALLER_SHORTNAME=Lume Installer
+COPYRIGHT=Copyright 2026 Lume Contributors. Chromium is Copyright The Chromium Authors. All rights reserved.
+MAC_BUNDLE_ID=org.lume.Lume
+MAC_CREATOR_CODE=Lume
+MAC_TEAM_ID=

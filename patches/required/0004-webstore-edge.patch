@@ -1,0 +1,19 @@
+diff --git a/extensions/common/api/_api_features.json b/extensions/common/api/_api_features.json
+index 61b5cbcb20..a440db6f34 100644
+--- a/extensions/common/api/_api_features.json
++++ b/extensions/common/api/_api_features.json
+@@ -1018,7 +1018,13 @@
+   "webstorePrivate": [{
+     "channel": "stable",
+     "contexts": ["web_page"],
+-    "matches": ["https://chromewebstore.google.com/*"]
++    // Lume: also expose the webstore install API to the Microsoft Edge
++    // Add-ons store so extensions can be installed there with one click.
++    "matches": [
++      "https://chromewebstore.google.com/*",
++      "https://microsoftedge.microsoft.com/*",
++      "https://edge.microsoft.com/*"
++    ]
+   }, {
+     // Used for webstore testing. See comment in
+     // chrome/common/extensions/webstore_override.cc

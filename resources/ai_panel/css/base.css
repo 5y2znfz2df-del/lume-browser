@@ -1,0 +1,99 @@
+/* Lume 公共视觉基础：浅色渐变、白卡片、低饱和蓝强调色。
+   newtab / pages 共用，sidepanel 的变量另行定义。 */
+
+:root {
+  color-scheme: light;
+
+  --lume-bg: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f7f9fc 44%, #eef2f7 100%);
+  --lume-surface: #ffffff;
+  --lume-text: #1d1d1f;
+  --lume-muted: #6e6e73;
+  --lume-line: rgba(0, 0, 0, 0.06);
+  --lume-accent: #4c6fff;
+  --lume-accent-soft: color-mix(in srgb, var(--lume-accent) 12%, transparent);
+  --lume-radius: 18px;
+  --lume-shadow: 0 10px 34px rgba(17, 24, 39, 0.08);
+  --lume-shadow-soft: 0 2px 10px rgba(17, 24, 39, 0.05);
+
+  --lume-font: -apple-system, "SF Pro Text", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --lume-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--lume-font);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lume-text);
+  background: var(--lume-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lume-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--lume-accent-soft);
+}
+
+svg {
+  display: block;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border: 3px solid transparent;
+  border-radius: 99px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

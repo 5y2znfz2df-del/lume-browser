@@ -1,0 +1,104 @@
+diff --git a/chrome/browser/download/chrome_download_manager_delegate.cc b/chrome/browser/download/chrome_download_manager_delegate.cc
+index a005e8e6ad..65a741a2d8 100644
+--- a/chrome/browser/download/chrome_download_manager_delegate.cc
++++ b/chrome/browser/download/chrome_download_manager_delegate.cc
+@@ -1214,10 +1214,12 @@ bool ChromeDownloadManagerDelegate::ShouldOpenDownload(
+     scoped_refptr<CrxInstaller> installer(
+         download_crx_util::CreateCrxInstaller(profile_, *item));
+ 
+-    if (download_crx_util::OffStoreInstallAllowedByPrefs(profile_, *item)) {
+-      installer->set_off_store_install_allow_reason(
+-          CrxInstaller::OffStoreInstallAllowedBecausePref);
+-    }
++    // Lume: allow installing CRX files downloaded from any site (e.g. the
++    // Microsoft Edge Add-ons store or a manually downloaded package). The
++    // regular permission prompt is still shown. Chrome Web Store installs use
++    // the approval flow above and never reach this branch.
++    installer->set_off_store_install_allow_reason(
++        CrxInstaller::OffStoreInstallAllowedBecausePref);
+ 
+     auto token = base::UnguessableToken::Create();
+     running_crx_installs_[token] = installer;
+diff --git a/extensions/browser/webstore_installer.cc b/extensions/browser/webstore_installer.cc
+index b7d24d57cf..2eb95e9c6f 100644
+--- a/extensions/browser/webstore_installer.cc
++++ b/extensions/browser/webstore_installer.cc
+@@ -143,6 +143,22 @@ void WebstoreInstaller::MaybeAppendAuthUserParameter(
+ 
+ namespace {
+ 
++// Lume: the Microsoft Edge Add-ons store reuses chrome.webstorePrivate but
++// serves CRX files from its own endpoint and does not attach a Chrome Web
++// Store publisher proof. Detect it so we can fetch from Edge and skip the
++// webstore-only signature requirement.
++bool IsEdgeAddonsStoreURL(const GURL& url) {
++  return url.DomainIs("microsoftedge.microsoft.com") ||
++         url.DomainIs("edge.microsoft.com");
++}
++
++GURL GetEdgeAddonsCrxURL(const std::string& extension_id) {
++  return GURL(
++      "https://edge.microsoft.com/extensionwebstorebase/v1/crx"
++      "?response=redirect&x=id%3D" +
++      extension_id + "%26uc");
++}
++
+ std::string GetErrorMessageForDownloadInterrupt(
+     download::DownloadInterruptReason reason) {
+   switch (reason) {
+@@ -220,7 +236,10 @@ WebstoreInstaller::WebstoreInstaller(content::BrowserContext* browser_context,
+       failure_callback_(std::move(failure_callback)),
+       id_(id),
+       install_source_(source),
+-      approval_(approval.release()) {
++      approval_(approval.release()),
++      // Lume: capture the initiating page before the download navigation
++      // replaces it.
++      initiating_url_(web_contents->GetLastCommittedURL()) {
+   DCHECK_CURRENTLY_ON(BrowserThread::UI);
+   DCHECK(web_contents);
+   CHECK(success_callback_);
+@@ -482,7 +501,14 @@ void WebstoreInstaller::DownloadNextPendingModule() {
+ void WebstoreInstaller::DownloadCrx(const ExtensionId& extension_id,
+                                     InstallSource source) {
+   download_url_ = GetWebstoreInstallURL(extension_id, source);
+-  MaybeAppendAuthUserParameter(approval_->authuser, download_url_);
++  // Lume: installs started from the Microsoft Edge Add-ons store must be
++  // downloaded from Edge's CRX endpoint, since the Chrome Web Store does not
++  // host those extension IDs.
++  if (IsEdgeAddonsStoreURL(initiating_url_)) {
++    download_url_ = GetEdgeAddonsCrxURL(extension_id);
++  } else {
++    MaybeAppendAuthUserParameter(approval_->authuser, download_url_);
++  }
+ 
+   base::FilePath user_data_dir =
+       ExtensionsBrowserClient::Get()->GetUserDataDir();
+@@ -661,6 +687,12 @@ void WebstoreInstaller::StartCrxInstaller(const DownloadItem& download) {
+ 
+   crx_installer_->set_expected_id(approval->extension_id);
+   crx_installer_->set_is_gallery_install(true);
++  // Lume: Edge Add-ons CRX files are not signed with the Chrome Web Store
++  // publisher proof, so verify them with the regular CRX3 format instead.
++  if (IsEdgeAddonsStoreURL(initiating_url_)) {
++    crx_installer_->set_off_store_install_allow_reason(
++        CrxInstaller::OffStoreInstallAllowedBecausePref);
++  }
+   crx_installer_->set_allow_silent_install(true);
+   crx_installer_->AddInstallerCallback(base::BindOnce(
+       &WebstoreInstaller::OnInstallerDone, weak_ptr_factory_.GetWeakPtr()));
+diff --git a/extensions/browser/webstore_installer.h b/extensions/browser/webstore_installer.h
+index e93a18a367..83223bd8d5 100644
+--- a/extensions/browser/webstore_installer.h
++++ b/extensions/browser/webstore_installer.h
+@@ -175,6 +175,10 @@ class WebstoreInstaller : public ExtensionRegistryObserver,
+   // on number of modules, etc).
+   base::OneShotTimer download_progress_timer_;
+   std::unique_ptr<InstallApproval> approval_;
++  // Lume: URL of the page that initiated this install. Used to detect
++  // third-party stores (e.g. Microsoft Edge Add-ons) that serve their own CRX
++  // files instead of the Chrome Web Store.
++  GURL initiating_url_;
+   GURL download_url_;
+   scoped_refptr<CrxInstaller> crx_installer_;
+ 

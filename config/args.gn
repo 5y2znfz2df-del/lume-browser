@@ -1,0 +1,81 @@
+# Lume Browser - GN args
+# Baseline: Chromium 140.0.7339.128, Windows x64, i7-10510U / 32 GB.
+#
+# Philosophy:
+#   - keep the engine capable of normal browsing
+#   - remove optional media / hardware / test / service components
+#   - avoid LTO and PGO so a 4-core laptop can finish the build
+#
+# Some variables are removed or renamed between Chromium milestones.
+# If `gn gen` reports "Build argument has no effect", comment that line out.
+# Do not enable unrelated components just to silence the error.
+
+is_debug = false
+is_component_build = false
+is_official_build = true
+target_os = "win"
+target_cpu = "x64"
+
+# Faster builds, smaller binaries. No debug symbols, no LTO, no PGO.
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+use_thin_lto = false
+chrome_pgo_phase = 0
+dcheck_always_on = false
+treat_warnings_as_errors = false
+enable_iterator_debugging = false
+disable_fieldtrial_testing_config = true
+
+# Extensions: enabled. MV3 is the default extension platform in Chromium;
+# there is no separate "enable MV3" switch. The AI panel is a bundled MV3
+# component extension (see patches/required/0001-component-ai-panel.patch).
+enable_extensions = true
+
+# Remove optional services and distribution components.
+enable_remoting = false
+enable_widevine = false
+# Plugin infrastructure must stay on: the built-in PDF viewer asserts on it
+# (//pdf:accessibility -> "The PDF viewer relies on plugin infrastructure").
+enable_plugins = true
+enable_swiftshader = false
+enable_vulkan = false
+enable_updater = false
+use_official_google_api_keys = false
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+
+# Media codecs: keep open formats (VP8/VP9/Opus/WebM), avoid proprietary codecs.
+proprietary_codecs = false
+ffmpeg_branding = "Chromium"
+
+# Printing / PDF are kept: a browser without PDF or printing is not usable for
+# most people. If you really want a smaller binary, set enable_pdf = false.
+enable_pdf = true
+
+# Rust: the official prebuilt Chromium Rust toolchain (rustc + bindgen + crubit)
+# is downloaded from GCS into //third_party/rust-toolchain by
+# scripts/02-apply-patches.ps1. Leaving rust_sysroot_absolute empty makes
+# use_chromium_rust_toolchain default to true.
+
+# Siso is likewise a CIPD-distributed build driver; plain ninja is used here.
+use_siso = false
+
+# ---------------------------------------------------------------------------
+# Optional size trims. Uncomment only after confirming the variable exists in
+# your Chromium tag. They are deliberately commented out to keep `gn gen`
+# portable across milestones.
+# ---------------------------------------------------------------------------
+# enable_nacl = false
+# enable_mdns = false
+# enable_service_discovery = false
+# enable_supervised_users = false
+# enable_hangout_services = false
+# enable_pepper_cdms = false
+# enable_cdm_host_verification = false
+# rtc_use_h264 = false
+# enable_webrtc = false            # breaks video calls; not recommended
+# enable_print_preview = false     # removes print preview UI
+# enable_basic_printing = false
+# use_siso = false

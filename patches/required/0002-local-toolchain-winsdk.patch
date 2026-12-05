@@ -1,0 +1,52 @@
+diff --git a/build/config/win/BUILD.gn b/build/config/win/BUILD.gn
+index 9b794b9321..37be303e62 100644
+--- a/build/config/win/BUILD.gn
++++ b/build/config/win/BUILD.gn
+@@ -305,7 +305,16 @@ config("runtime_library") {
+ # manually override this config for their compiles.
+ config("winver") {
+   defines = [
+-    "NTDDI_VERSION=NTDDI_WIN11_BR",
++    # Lume: local toolchain ships Windows SDK 10.0.26100, whose sdkddkver.h
++    # does not define NTDDI_WIN11_BR. Use the newest version value the SDK
++    # actually knows so `#if NTDDI_VERSION >= ...` blocks evaluate correctly
++    # (otherwise FILE_INFO_BY_HANDLE_CLASS etc. disappear from fileapi.h).
++    "NTDDI_VERSION=NTDDI_WIN11_GE",
++    # base/win/windows_version.cc hard-asserts `defined(NTDDI_WIN11_BR)`.
++    # Supply the constant ourselves; it stays above NTDDI_WIN11_GE so that
++    # `NTDDI_VERSION >= NTDDI_WIN11_BR` compares false and BR-only SDK
++    # features remain disabled on this SDK.
++    "NTDDI_WIN11_BR=0x0A000011",
+ 
+     # We can't say `=_WIN32_WINNT_WIN10` here because some files do
+     # `#if WINVER < 0x0600` without including windows.h before,
+diff --git a/build/toolchain/win/setup_toolchain.py b/build/toolchain/win/setup_toolchain.py
+index 34be00a458..b70034fa72 100644
+--- a/build/toolchain/win/setup_toolchain.py
++++ b/build/toolchain/win/setup_toolchain.py
+@@ -21,7 +21,7 @@ import action_helpers
+ import gn_helpers
+ 
+ SCRIPT_DIR = os.path.dirname(__file__)
+-SDK_VERSION = '10.0.28000.0'
++SDK_VERSION = '10.0.26100.0'
+ MSVC_DIR = re.compile('^.*/VC/Tools/MSVC/[^/]+/include$')
+ WINDOWS_KITS_DIR = re.compile(r'^(.*/Windows Kits/\d+/Include/[^/]+)/.*')
+ 
+@@ -287,10 +287,12 @@ def main():
+     def relflag(
+         s,
+     ):  # Make s relative to builddir when cwd and sdk on same drive.
+-        try:
+-            return os.path.relpath(s).replace('\\', '/')
+-        except ValueError:
+-            return s
++        # Lume: keep absolute paths. Chromium's default (os.path.relpath) is
++        # computed relative to GN's exec_script cwd (root_build_dir), which
++        # breaks when the VS toolchain lives outside the source tree on the
++        # same drive (GN resolves the relative include dirs against the source
++        # root and reports "Directory does not exist").
++        return s.replace('\\', '/')
+ 
+     def q(s):  # Quote s if it contains spaces or other weird characters.
+         return s if re.match(r'^[a-zA-Z0-9._/\\:-]*$', s) else '"' + s + '"'

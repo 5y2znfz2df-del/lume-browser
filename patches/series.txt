@@ -1,0 +1,29 @@
+# Lume kernel patch series.
+# Applied in order by scripts/02-apply-patches.ps1, relative to D:\chromium_work\patches.
+# Lines starting with '#' and blank lines are ignored.
+#
+# 0001 loads the built-in AI side panel as a first-party MV3 component extension.
+# Branding is a file overlay (branding\BRANDING -> src\chrome\app\theme\chromium\BRANDING),
+# handled by the script before the patches below, not as a git patch.
+required/0001-component-ai-panel.patch
+# 0002 adapts the build files to the locally installed Windows SDK 10.0.26100
+# (Chromium HEAD targets SDK 10.0.28000 / NTDDI_WIN11_BR, which is absent here).
+required/0002-local-toolchain-winsdk.patch
+# 0003 normalizes the IDL path recorded by MIDL. This tree builds out of
+# <root>\out\Release instead of <root>\src\out\Release, which made MIDL's own
+# reproducibility check (gen output vs third_party\win_build_output) fail.
+required/0003-midl-outside-src-paths.patch
+
+# 0004 exposes webstorePrivate to the Microsoft Edge Add-ons store so extensions
+# can be installed there with one click (Chrome Web Store keeps working).
+required/0004-webstore-edge.patch
+# 0005 makes the webstore installer download Edge Add-ons CRX files from the
+# Edge endpoint and verify them without the Chrome Web Store publisher proof;
+# also allows installing CRX packages downloaded from any site.
+required/0005-edge-store-install.patch
+
+# 0006 native tab/UI work: tab context menu "freeze tab" (page freezing via
+# WebContents::SetPageFrozen), "close tabs to the left", group freeze from the
+# group editor bubble, vertical tab strip enabled by default, compact toolbar
+# metrics and overlay scrollbars on desktop. Pure Views/browser-UI changes.
+required/0006-lume-tabs-ui.patch

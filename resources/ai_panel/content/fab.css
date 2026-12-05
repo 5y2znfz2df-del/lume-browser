@@ -1,0 +1,25 @@
+/* Lume 悬浮 AI 按钮的宿主兜底样式。
+   实际 UI 在 closed Shadow DOM 内，这里只确保宿主元素不被页面 CSS 影响。 */
+
+lume-ai-fab {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+
+lume-ai-fab[data-hidden="true"] {
+  display: none !important;
+}

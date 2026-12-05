@@ -1,0 +1,34 @@
+diff --git a/chrome/browser/extensions/component_loader.cc b/chrome/browser/extensions/component_loader.cc
+index bd19be3807..358a6a8e21 100644
+--- a/chrome/browser/extensions/component_loader.cc
++++ b/chrome/browser/extensions/component_loader.cc
+@@ -729,18 +729,20 @@ void ComponentLoader::AddDefaultComponentExtensions(
+         base::FilePath(FILE_PATH_LITERAL("pdf")));
+ #endif  // BUILDFLAG(ENABLE_PDF)
+ #if BUILDFLAG(ENABLE_EXTENSIONS)
+-    // Lume: load the built-in AI side panel component extension from
+-    // <resources>/lume_ai. The allowlist is skipped because this is a
+-    // first-party component extension written into the resources directory.
++    // Lume: load the built-in component extensions (AI side panel + default
++    // light theme) from <resources>/lume_ai and <resources>/lume_theme. The
++    // allowlist is skipped because these are first-party components written
++    // into the resources directory.
+     {
+       base::FilePath resources_dir;
+       if (base::PathService::Get(chrome::DIR_RESOURCES, &resources_dir)) {
+-        std::string lume_manifest;
+-        if (base::ReadFileToString(
+-                resources_dir.AppendASCII("lume_ai/manifest.json"),
+-                &lume_manifest)) {
+-          Add(lume_manifest,
+-              base::FilePath(FILE_PATH_LITERAL("lume_ai")), true);
++        for (const char* name : {"lume_ai", "lume_theme"}) {
++          std::string lume_manifest;
++          if (base::ReadFileToString(
++                  resources_dir.AppendASCII(name).AppendASCII("manifest.json"),
++                  &lume_manifest)) {
++            Add(lume_manifest, base::FilePath::FromUTF8Unsafe(name), true);
++          }
+         }
+       }
+     }
